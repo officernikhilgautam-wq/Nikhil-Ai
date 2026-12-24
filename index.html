@@ -32,3 +32,31 @@ font-size: 18px;
 <button>शुरू करें</button>
 </body>
 </html>
+<div id="chat">
+  <h2>NIKHIL AI</h2>
+  <div id="messages"></div>
+  <input id="question" placeholder="Apna sawal likho..." />
+  <button onclick="askAI()">Send</button>
+</div>
+
+<style>
+#chat { padding:15px; font-family:Arial; }
+#messages { margin:15px 0; }
+#question { padding:12px; width:65%; }
+button { padding:12px; }
+</style>
+
+<script>
+async function askAI() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  messages.innerHTML += "<p><b>You:</b> " + question + "</p>";
+  input.value = "";
+
+  messages.innerHTML += "<p><b>NIKHIL AI:</b> AI connection abhi setup karna baaki hai.</p>";
+}
+</script>
